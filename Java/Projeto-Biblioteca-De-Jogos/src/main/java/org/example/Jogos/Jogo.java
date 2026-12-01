@@ -2,7 +2,7 @@ package org.example.Jogos;
 
 import org.example.Exceptions.DadoInvalidoException;
 
-public class Jogo {
+public abstract class Jogo {
     private String nome;
     private String genero;
     private Double preco;

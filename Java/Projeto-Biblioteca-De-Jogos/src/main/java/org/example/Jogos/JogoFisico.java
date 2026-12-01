@@ -22,9 +22,6 @@ private String tipo;
 
     public JogoFisico(String nome, String genero, Double preco, String plataforma, String tipo) {
         super(nome, genero, preco, plataforma);
-        if(tipo == null || tipo.isBlank() || (!(tipo.equalsIgnoreCase("cartucho")) && !(tipo.equalsIgnoreCase("cd")))){
-            throw new DadoInvalidoException();
-        }
         this.tipo = tipo;
     }
 }

@@ -3,28 +3,25 @@ package org.example.Jogos;
 import org.example.Exceptions.DadoInvalidoException;
 
 public class JogoDigital extends Jogo{
- private String codigoDeAcesso;
+ private Boolean assinatura;
 
-    public String getCodigoDeAcesso() {
-        return codigoDeAcesso;
-    }
-
-    public void setCodigoDeAcesso(String codigoDeAcesso) {
-        this.codigoDeAcesso = codigoDeAcesso;
+    public JogoDigital(String nome, String genero, Double preco, String plataforma, Boolean assinatura) {
+        super(nome, genero, preco, plataforma);
+        this.assinatura = assinatura;
     }
 
     @Override
     public String toString() {
         return "JogoDigital{" +
-                "codigoDeAcesso='" + codigoDeAcesso + '\'' +
+                "assinatura=" + assinatura +
                 '}';
     }
 
-    public JogoDigital(String nome, String genero, Double preco, String plataforma, String codigoDeAcesso) {
-        super(nome, genero, preco, plataforma);
-        if(codigoDeAcesso == null || codigoDeAcesso.isBlank()){
-            throw new DadoInvalidoException();
-        }
-        this.codigoDeAcesso = codigoDeAcesso;
+    public Boolean getAssinatura() {
+        return assinatura;
+    }
+
+    public void setAssinatura(Boolean assinatura) {
+        this.assinatura = assinatura;
     }
 }
