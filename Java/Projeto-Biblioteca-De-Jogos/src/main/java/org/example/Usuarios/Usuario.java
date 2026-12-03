@@ -10,10 +10,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Usuario {
+    private Integer id;
     private String nome;
     private String cpf;
     private Boolean ativo;
     private List<Jogo> jogos;
+
+    public Usuario(String nome, String cpf) {
+    }
+
 
     public void adicionarJogo(Jogo jogo){
         if(jogo == null){
@@ -68,6 +73,14 @@ public class Usuario {
     }
 
 
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     public String getNome() {
         return nome;
     }
@@ -100,23 +113,22 @@ public class Usuario {
         this.jogos = jogos;
     }
 
+    public Usuario(Integer id, String nome, String cpf, Boolean ativo) {
+        this.id = id;
+        this.nome = nome;
+        this.cpf = cpf;
+        this.ativo = ativo;
+        this.jogos = new ArrayList<>();
+    }
+
     @Override
     public String toString() {
         return "Usuario{" +
-                "nome='" + nome + '\'' +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
                 ", cpf='" + cpf + '\'' +
                 ", ativo=" + ativo +
                 ", jogos=" + jogos +
                 '}';
-    }
-
-    public Usuario(String nome, String cpf) {
-        if(nome == null || cpf == null || nome.isBlank() || cpf.isBlank()){
-            throw new DadoInvalidoException();
-        }
-        this.nome = nome;
-        this.cpf = cpf;
-        this.ativo = true;
-        this.jogos = new ArrayList<>();
     }
 }

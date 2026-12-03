@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Comunidade {
+    private Integer id;
     private String nome;
     private List<Usuario> usuarios;
 
@@ -57,6 +58,15 @@ public Usuario buscarUsuarioPorCpf(String cpf){
     }
     throw new UsuarioNaoEncontradoException();
 }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     public String getNome() {
         return nome;
     }
@@ -73,19 +83,18 @@ public Usuario buscarUsuarioPorCpf(String cpf){
         this.usuarios = usuarios;
     }
 
+    public Comunidade(String nome) {
+        this.id = id;
+        this.nome = nome;
+        this.usuarios = new ArrayList<>();
+    }
+
     @Override
     public String toString() {
         return "Comunidade{" +
-                "nome='" + nome + '\'' +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
                 ", usuarios=" + usuarios +
                 '}';
-    }
-
-    public Comunidade(String nome) {
-        if(nome == null || nome.isBlank()){
-            throw new DadoInvalidoException();
-        }
-        this.nome = nome;
-        this.usuarios = new ArrayList<>();
     }
 }
