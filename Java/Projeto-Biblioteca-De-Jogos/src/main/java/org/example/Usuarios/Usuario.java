@@ -16,10 +16,6 @@ public class Usuario {
     private Boolean ativo;
     private List<Jogo> jogos;
 
-    public Usuario(String nome, String cpf) {
-    }
-
-
     public void adicionarJogo(Jogo jogo){
         if(jogo == null){
             throw new DadoInvalidoException();
@@ -113,11 +109,10 @@ public class Usuario {
         this.jogos = jogos;
     }
 
-    public Usuario(Integer id, String nome, String cpf, Boolean ativo) {
-        this.id = id;
+    public Usuario(String nome, String cpf) {
         this.nome = nome;
         this.cpf = cpf;
-        this.ativo = ativo;
+        this.ativo = true;
         this.jogos = new ArrayList<>();
     }
 

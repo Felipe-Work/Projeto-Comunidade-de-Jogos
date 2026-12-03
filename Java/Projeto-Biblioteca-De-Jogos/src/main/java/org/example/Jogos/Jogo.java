@@ -49,8 +49,10 @@ public abstract class Jogo {
         this.plataforma = plataforma;
     }
 
-    public Jogo(Integer id, String nome, String genero, Double preco, String plataforma) {
-        this.id = id;
+    public Jogo(String nome, String genero, Double preco, String plataforma) {
+        if(plataforma == null || nome == null || preco == null || genero == null || plataforma.isBlank() || nome.isBlank() || genero.isBlank() || preco < 0.0){
+            throw new DadoInvalidoException();
+        }
         this.nome = nome;
         this.genero = genero;
         this.preco = preco;

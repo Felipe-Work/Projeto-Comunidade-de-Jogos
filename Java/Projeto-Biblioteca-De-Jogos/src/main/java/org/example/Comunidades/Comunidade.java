@@ -84,7 +84,6 @@ public Usuario buscarUsuarioPorCpf(String cpf){
     }
 
     public Comunidade(String nome) {
-        this.id = id;
         this.nome = nome;
         this.usuarios = new ArrayList<>();
     }
