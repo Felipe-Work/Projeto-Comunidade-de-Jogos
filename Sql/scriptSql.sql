@@ -7,8 +7,8 @@ CREATE TABLE Jogo (
     genero VARCHAR(100) NOT NULL,
     preco DECIMAL(10,2) NOT NULL,
     plataforma VARCHAR(50) NOT NULL,
-    codigoDeAcesso VARCHAR(50),
-    tipo VARCHAR(30)
+    assinatura BOOLEAN NULL,
+    tipo VARCHAR(30) NULL
 );
 
 CREATE TABLE Usuario (
@@ -22,8 +22,8 @@ CREATE TABLE Usuario_Jogo (
     id_usuario INT NOT NULL,
     id_jogo INT NOT NULL,
     PRIMARY KEY (id_usuario, id_jogo),
-    FOREIGN KEY (id_usuario) REFERENCES Usuario(id),
-    FOREIGN KEY (id_jogo) REFERENCES Jogo(id)
+    FOREIGN KEY (id_usuario) REFERENCES Usuario(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_jogo) REFERENCES Jogo(id) ON DELETE CASCADE
 );
 
 CREATE TABLE Comunidade (
@@ -35,6 +35,11 @@ CREATE TABLE Comunidade_Usuario (
     id_comunidade INT NOT NULL,
     id_usuario INT NOT NULL,
     PRIMARY KEY (id_comunidade, id_usuario),
-    FOREIGN KEY (id_comunidade) REFERENCES Comunidade(id),
-    FOREIGN KEY (id_usuario) REFERENCES Usuario(id)
+    FOREIGN KEY (id_comunidade) REFERENCES Comunidade(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_usuario) REFERENCES Usuario(id) ON DELETE CASCADE
 );
+
+INSERT INTO Comunidade (nome) VALUES ('Fifa Club'), ('Fãs de GTA'), ('Pokémon');
+
+select * from usuario;
+select * from Usuario_Jogo;
